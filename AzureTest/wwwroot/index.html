@@ -3,49 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Azure Demo</title>
+    <title>Quiz Game</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <div class="container">
-        <h1>Azure Resource Demo</h1>
+        <h1>Quiz Game</h1>
 
-        <!-- Blob Storage Section -->
-        <section>
-            <h2>Blob Storage</h2>
-            <div class="actions">
-                <div class="upload-group">
-                    <input type="file" id="fileInput">
-                    <button onclick="uploadBlob()">Upload</button>
-                </div>
-                <button onclick="listBlobs()">List Files</button>
+        <!-- Screen 1: Join -->
+        <section id="join-screen">
+            <h2>Join the Game</h2>
+            <div class="input-group">
+                <input type="text" id="playerNameInput" placeholder="Enter your name..." maxlength="30">
+                <button id="joinBtn">Join</button>
             </div>
-            <div id="blobStatus" class="status"></div>
-            <table id="blobTable">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Size</th>
-                        <th>Last Modified</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+            <div id="joinStatus" class="status"></div>
         </section>
 
-        <!-- Service Bus Section -->
-        <section>
-            <h2>Service Bus</h2>
-            <div class="actions">
-                <div class="send-group">
-                    <input type="text" id="messageInput" placeholder="Enter a message...">
-                    <button onclick="sendMessage()">Send</button>
-                </div>
-                <button onclick="receiveMessages()">Receive Messages</button>
+        <!-- Screen 2: Lobby -->
+        <section id="lobby-screen" class="hidden">
+            <h2>Lobby</h2>
+            <p class="subtitle">Waiting for the game to start...</p>
+            <div id="playerList" class="player-list"></div>
+            <button id="startBtn" class="start-btn">Start Game</button>
+            <div id="lobbyStatus" class="status"></div>
+        </section>
+
+        <!-- Screen 3: Question -->
+        <section id="question-screen" class="hidden">
+            <div class="question-header">
+                <span id="questionCounter" class="counter"></span>
+                <span id="countdown" class="countdown"></span>
             </div>
-            <div id="busStatus" class="status"></div>
-            <ul id="messageList"></ul>
+            <h2 id="questionText"></h2>
+            <div id="answersContainer" class="answers"></div>
+            <div id="waitingMessage" class="waiting hidden">Waiting for other players...</div>
+            <div id="questionStatus" class="status"></div>
+        </section>
+
+        <!-- Screen 4: Results -->
+        <section id="results-screen" class="hidden">
+            <h2>Game Over!</h2>
+            <p class="subtitle">Results are being generated...</p>
+            <p class="todo-note">An Azure Function will correct answers and generate a detailed report.</p>
         </section>
     </div>
     <script src="/js/app.js"></script>
