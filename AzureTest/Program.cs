@@ -8,6 +8,8 @@ builder.Services.AddProblemDetails();
 
 builder.Services.AddSingleton<IGameService, GameService>();
 builder.Services.AddSingleton<IServiceBusTopicService, ServiceBusTopicService>();
+builder.Services.AddSingleton<SseClientManager>();
+builder.Services.AddHostedService<GameEventProcessor>();
 
 var app = builder.Build();
 
