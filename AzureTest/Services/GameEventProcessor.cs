@@ -6,17 +6,20 @@ public class GameEventProcessor : BackgroundService
 {
     private readonly IServiceBusTopicService _topicService;
     private readonly IGameService _gameService;
+    private readonly IGameReportService _reportService;
     private readonly SseClientManager _sseManager;
     private readonly ILogger<GameEventProcessor> _logger;
 
     public GameEventProcessor(
         IServiceBusTopicService topicService,
         IGameService gameService,
+        IGameReportService reportService,
         SseClientManager sseManager,
         ILogger<GameEventProcessor> logger)
     {
         _topicService = topicService;
         _gameService = gameService;
+        _reportService = reportService;
         _sseManager = sseManager;
         _logger = logger;
     }
@@ -89,9 +92,8 @@ public class GameEventProcessor : BackgroundService
                     var endEvent = new GameEndedEvent { EventType = "GameEnded" };
                     await _topicService.PublishGameEventAsync(endEvent);
 
-                    // TODO: Call Azure Function to correct answers of each player and generate a report.
-                    // The function should receive the game state (AllAnswers + Quiz) and return a scoring report.
-                    _logger.LogInformation("Game ended. TODO: trigger Azure Function for scoring/report.");
+                    var report = _reportService.BuildReport();
+                    await _reportService.TriggerCorrectionFunctionAsync(report);
                 }
             }
         });
