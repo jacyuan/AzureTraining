@@ -7,6 +7,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
 
 builder.Services.AddSingleton<IGameService, GameService>();
+builder.Services.AddSingleton<IServiceBusTopicService, ServiceBusTopicService>();
 
 var app = builder.Build();
 
