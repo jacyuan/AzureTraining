@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Demo</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Azure Resource Demo</h1>
+
+        <!-- Blob Storage Section -->
+        <section>
+            <h2>Blob Storage</h2>
+            <div class="actions">
+                <div class="upload-group">
+                    <input type="file" id="fileInput">
+                    <button onclick="uploadBlob()">Upload</button>
+                </div>
+                <button onclick="listBlobs()">List Files</button>
+            </div>
+            <div id="blobStatus" class="status"></div>
+            <table id="blobTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Size</th>
+                        <th>Last Modified</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- Service Bus Section -->
+        <section>
+            <h2>Service Bus</h2>
+            <div class="actions">
+                <div class="send-group">
+                    <input type="text" id="messageInput" placeholder="Enter a message...">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+                <button onclick="receiveMessages()">Receive Messages</button>
+            </div>
+            <div id="busStatus" class="status"></div>
+            <ul id="messageList"></ul>
+        </section>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>
